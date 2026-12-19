@@ -29,6 +29,51 @@
             // A class can inherit from only one abstract class, but it can implement multiple interfaces.
 
             #endregion
+
+            #region Part 02 — Practical
+
+            // a, b, c. Create the shipments
+            StandardShipment standard = new StandardShipment("SH001", "Laptop", 3, 80,
+                new DeliveryAddress("Cairo", "Tahrir Street", 15));
+
+            ExpressShipment express = new ExpressShipment("SH002", "Mobile Phone", 2, 60, 30,
+                new DeliveryAddress("Giza", "Pyramids Street", 7));
+
+            InternationalShipment international = new InternationalShipment("SH003", "Television", 8, 120, 100, "Germany",
+                new DeliveryAddress("Berlin", "Main Street", 20));
+
+            // d. Add all shipments to the DeliveryCenter
+            DeliveryCenter center = new DeliveryCenter();
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+
+            // e. Print all shipment details (each type prints itself: abstract PrintShipment)
+            center.PrintAllShipments();
+            Console.WriteLine("==========================================\n");
+
+            // f, h. Tracking status through an ITrackable[] array
+            // (center.PrintTrackingStatuses() prints the same lines by looping over the center's shipments)
+            Console.WriteLine("Tracking Status\n");
+            ITrackable[] trackables = { standard, express, international };
+            foreach (ITrackable item in trackables)
+            {
+                DeliveryReport.PrintShipment(item);
+            }
+            Console.WriteLine("==========================================\n");
+
+            // g, i. Insurance through an IInsurable[] array
+            Console.WriteLine("Insurance\n");
+            IInsurable[] insurables = { standard, express, international };
+            foreach (IInsurable item in insurables)
+            {
+                DeliveryReport.PrintInsurance(item);
+            }
+            Console.WriteLine("==========================================\n");
+
+            Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
+
+            #endregion
         }
     }
 }
